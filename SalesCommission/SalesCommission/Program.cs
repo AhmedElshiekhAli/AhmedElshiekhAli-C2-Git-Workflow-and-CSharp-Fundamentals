@@ -58,6 +58,12 @@
                 isvalide = false;
                 Errormessage = "Error: Returned products value cannot exceed gross sales.\r\n";
             }
+            else if (Monthly_sales_target <= 0)
+            {
+                isvalide = false;
+                Errormessage = "Error: Monthly target must be greater than zero.\r\n";
+            }
+
             if (isvalide)
             {
                 double net_sales = Gross_monthly_sales_revenue - Returned_products_value;
