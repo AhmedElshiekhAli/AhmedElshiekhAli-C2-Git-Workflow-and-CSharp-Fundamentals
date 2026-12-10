@@ -63,9 +63,11 @@
                 isvalide = false;
                 Errormessage = "Error: Monthly target must be greater than zero.\r\n";
             }
+            double net_sales = 0;
+
             if (isvalide)
             {
-                double net_sales = Gross_monthly_sales_revenue - Returned_products_value;
+                net_sales = Gross_monthly_sales_revenue - Returned_products_value;
                 Console.WriteLine($"Employee Name {Emp_name}");
                 Console.WriteLine("--------------------------------");
                 Console.WriteLine($"Net Sales : {net_sales:N2} EGP");
@@ -73,8 +75,12 @@
             else
             {
                 Console.WriteLine(Errormessage);
+                return;
             }
-        }
+            //task tree
+            double Targetachievement = (net_sales / Monthly_sales_target) * 100;
 
+        }
+       
     }
 }
