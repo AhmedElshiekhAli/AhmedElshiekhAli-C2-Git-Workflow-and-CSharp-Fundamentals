@@ -70,9 +70,6 @@ namespace SalesCommission
             if (isvalide)
             {
                 net_sales = Gross_monthly_sales_revenue - Returned_products_value;
-                Console.WriteLine($"Employee Name {Emp_name}");
-                Console.WriteLine("--------------------------------");
-                Console.WriteLine($"Net Sales : {net_sales:N2} EGP");
             }
             else
             {
@@ -111,6 +108,13 @@ namespace SalesCommission
                 deduction = originalCommission * 0.50m;
             }
             decimal final_commission = originalCommission - deduction;
+            // task 4
+            Console.WriteLine("========================================");
+            Console.WriteLine("              SALES REPORT              ");
+            Console.WriteLine("========================================");
+            Console.WriteLine($"Employee Name    : {Emp_name}");
+            Console.WriteLine($"Basic Salary     : {Basic_monthly_salary:N2} EGP");
+            Console.WriteLine("----------------------------------------");
 
         }
        
