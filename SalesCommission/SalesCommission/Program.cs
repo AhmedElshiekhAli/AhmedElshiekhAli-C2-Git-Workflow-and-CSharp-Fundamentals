@@ -1,4 +1,6 @@
-﻿namespace SalesCommission
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace SalesCommission
 {
     internal class Program
     {
@@ -102,7 +104,13 @@
                 commissionRate = 0m;
             }
             decimal originalCommission = (decimal)net_sales * commissionRate;
-
+            decimal return_rate = (Returned_products_value / Gross_monthly_sales_revenue) * 100;
+            decimal deduction = 0m;
+            if (return_rate > 10)
+            {
+                deduction = originalCommission * 0.50m;
+            }
+            decimal final_commission = originalCommission - deduction;
         }
        
     }
