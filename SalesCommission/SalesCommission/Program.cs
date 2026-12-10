@@ -115,7 +115,12 @@ namespace SalesCommission
             Console.WriteLine($"Employee Name    : {Emp_name}");
             Console.WriteLine($"Basic Salary     : {Basic_monthly_salary:N2} EGP");
             Console.WriteLine("----------------------------------------");
-
+            Console.WriteLine($"Gross Sales      : {Gross_monthly_sales_revenue:N2} EGP");
+            Console.WriteLine($"Returned Value   : {Returned_products_value:N2} EGP");
+            Console.WriteLine($"Net Sales        : {net_sales:N2} EGP");
+            Console.WriteLine($"Monthly Target   : {Monthly_sales_target:N2} EGP");
+            Console.WriteLine($"Achievement      : {Targetachievement:F2}%");
+            Console.WriteLine("----------------------------------------");
         }
        
     }
