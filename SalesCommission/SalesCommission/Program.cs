@@ -68,7 +68,7 @@
                 double net_sales = Gross_monthly_sales_revenue - Returned_products_value;
                 Console.WriteLine($"Employee Name {Emp_name}");
                 Console.WriteLine("--------------------------------");
-                Console.WriteLine($"Basic Salary : {net_sales:N2} EGP");
+                Console.WriteLine($"Net Sales : {net_sales:N2} EGP");
             }
             else
             {
