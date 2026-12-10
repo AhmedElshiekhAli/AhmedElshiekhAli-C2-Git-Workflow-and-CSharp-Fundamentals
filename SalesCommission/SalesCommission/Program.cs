@@ -79,6 +79,29 @@
             }
             //task tree
             double Targetachievement = (net_sales / Monthly_sales_target) * 100;
+            decimal commissionRate = 0;
+            if (Targetachievement >= 150)
+            {
+                commissionRate = 0.08m;
+
+            }
+            else if (Targetachievement >= 120)
+            {
+                commissionRate = 0.06m;
+            }
+            else if (Targetachievement >= 100)
+            {
+                commissionRate = 0.04m;
+            }
+            else if (Targetachievement >= 80)
+            {
+                commissionRate = 0.02m;
+            }
+            else
+            {
+                commissionRate = 0m;
+            }
+            decimal originalCommission = (decimal)net_sales * commissionRate;
 
         }
        
