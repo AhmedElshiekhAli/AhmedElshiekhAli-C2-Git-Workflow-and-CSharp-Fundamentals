@@ -111,6 +111,7 @@ namespace SalesCommission
                 deduction = originalCommission * 0.50m;
             }
             decimal final_commission = originalCommission - deduction;
+
         }
        
     }
