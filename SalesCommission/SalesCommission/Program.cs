@@ -4,26 +4,31 @@
     {
         static void Main(string[] args)
         {
-            // Section Varibals.
+            // Section Varibals 
+            Console.WriteLine("Enter Name");
             string? Emp_name = Console.ReadLine();
+            Console.WriteLine("Enter Basic_monthly_salary");
             string?  Basic_monthly_salary_cheak = Console.ReadLine();
             if(!double.TryParse(Basic_monthly_salary_cheak, out double Basic_monthly_salary))
             {
                 Console.WriteLine("Error: Invalid numeric input.");
                 return;
             }
+            Console.WriteLine("Enter Gross_monthly_sales_revenue");
             string? Gross_monthly_sales_revenue_cheak = Console.ReadLine();
             if (!double.TryParse(Gross_monthly_sales_revenue_cheak, out double Gross_monthly_sales_revenue))
             {
                 Console.WriteLine("Error: Invalid numeric input.");
                 return;
             }
+            Console.WriteLine("Enter Returned_products_value");
             string? Returned_products_value_cheak = Console.ReadLine();
             if (!double.TryParse(Returned_products_value_cheak, out double Returned_products_value))
             {
                 Console.WriteLine("Error: Invalid numeric input.");
                 return;
             }
+            Console.WriteLine("Enter Monthly_sales_target");
             string? Monthly_sales_target_cheak = Console.ReadLine();
             if (!double.TryParse(Monthly_sales_target_cheak, out double Monthly_sales_target))
             {
@@ -60,15 +65,18 @@
             }
             if (isvalide)
             {
-                double net_sales = Gross_monthly_sales_revenue - Basic_monthly_salary;
-                Console.WriteLine($"Employee Name ${Emp_name}");
-                Console.WriteLine($"Basic Salary : {net_sales:N2} EGP");
+                double net_sales = Gross_monthly_sales_revenue - Returned_products_value;
+                Console.WriteLine($"Employee Name {Emp_name}");
+                Console.WriteLine("--------------------------------");
+                Console.WriteLine($"Net Sales : {net_sales:N2} EGP");
             }
             else
             {
                 Console.WriteLine(Errormessage);
             }
 
+
         }
+
     }
 }
