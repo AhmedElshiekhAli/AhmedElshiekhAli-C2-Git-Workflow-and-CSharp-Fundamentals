@@ -18,7 +18,6 @@
                 Console.WriteLine("Error: Invalid numeric input.");
                 return;
             }
-
             string? Returned_products_value_cheak = Console.ReadLine();
             if (!double.TryParse(Returned_products_value_cheak, out double Returned_products_value))
             {
@@ -31,7 +30,45 @@
                 Console.WriteLine("Error: Invalid numeric input.");
                 return;
             }
-            
+            //is vailed
+            bool isvalide = true;
+            string Errormessage = "";
+            if (Basic_monthly_salary < 0)
+            {
+                isvalide = false;
+                Errormessage = "Error: Error: Basic salary cannot be negative.\r\n";
+            }
+            else if (Gross_monthly_sales_revenue < 0)
+            {
+                isvalide = false;
+                Errormessage = "Error: Gross sales cannot be negative.\r\n";
+            }
+            else if (Returned_products_value < 0)
+            {
+                isvalide = false;
+                Errormessage = "Error: Returned products value cannot be negative.\r\n";
+            }
+            else if (Returned_products_value > Gross_monthly_sales_revenue)
+            {
+                isvalide = false;
+                Errormessage = "Error: Returned products value cannot exceed gross sales.\r\n";
+            }
+            else if (Monthly_sales_target <= 0)
+            {
+                isvalide = false;
+                Errormessage = "Error: Monthly target must be greater than zero.\r\n";
+            }
+            if (isvalide)
+            {
+                double net_sales = Gross_monthly_sales_revenue - Basic_monthly_salary;
+                Console.WriteLine($"Employee Name ${Emp_name}");
+                Console.WriteLine($"Basic Salary : {net_sales:N2} EGP");
+            }
+            else
+            {
+                Console.WriteLine(Errormessage);
+            }
+
         }
     }
 }
