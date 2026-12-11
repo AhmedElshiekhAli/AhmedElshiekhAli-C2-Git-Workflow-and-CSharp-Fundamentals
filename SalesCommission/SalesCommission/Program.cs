@@ -79,8 +79,7 @@ namespace SalesCommission
             decimal commissionRate = 0;
             if (Targetachievement >= 150)
             {
-                commissionRate = 0.08m;
-
+                commissionRate = 0.10m;
             }
             else if (Targetachievement >= 120)
             {
