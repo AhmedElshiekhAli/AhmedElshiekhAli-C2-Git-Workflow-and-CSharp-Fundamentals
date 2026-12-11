@@ -125,7 +125,7 @@ namespace SalesCommission
             Console.WriteLine($"Commission Rate       : {commissionRate}%");
             Console.WriteLine($"Original Commission   : {originalCommission} EGP");
             Console.WriteLine($"Commission Deduction  : {deduction} EGP");
-            Console.WriteLine($"Final Commission      : {final_commission} EGP");
+            Console.WriteLine($"Final Commission      : {final_commission} EGP ");
         }
   
     }
