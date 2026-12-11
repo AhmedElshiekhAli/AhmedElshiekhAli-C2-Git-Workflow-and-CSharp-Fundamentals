@@ -111,6 +111,9 @@ namespace SalesCommission
             }
             decimal final_commission = originalCommission - deduction;
             decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
+            decimal Final_compensation = Basic_monthly_salary + final_commission + performanceBonus;
+
+            decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
 
             // task 4
             Console.WriteLine("=============================================================");
