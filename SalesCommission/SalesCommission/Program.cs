@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-=======
-﻿
->>>>>>> d3c5dba (final-edit-report)
 namespace SalesCommission
 {
     internal class Program
