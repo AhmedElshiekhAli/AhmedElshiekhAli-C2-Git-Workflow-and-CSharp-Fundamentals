@@ -16,7 +16,7 @@ Assignment repo for assignment/1-16 ([C2] Git Workflow and CSharp Fundamentals)
 ![photo](Evidence\BusinessRules.png)
 -----------------------------
 ## How Work 
-## command = dotnet run
+## command = dotnet run in power shell 
 ------------------------------------
 
 
