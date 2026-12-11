@@ -13,7 +13,7 @@ Assignment repo for assignment/1-16 ([C2] Git Workflow and CSharp Fundamentals)
 5. **المستهدف الشهري أقل من أو يساوي صفر:** `Error: Monthly target must be greater than zero.`
 -----------------------------------
 ## BusinessRules
-![photo](Evidence\BusinessRules.png)
+![photo](Evidence/BusinessRules.png)
 -----------------------------
 ## How Work 
 ## command = dotnet run in power shell 
