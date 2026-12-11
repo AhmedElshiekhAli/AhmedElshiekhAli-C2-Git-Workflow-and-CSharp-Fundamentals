@@ -130,8 +130,10 @@ namespace SalesCommission
             Console.WriteLine($"Commission Rate       : {commissionRate}%");
             Console.WriteLine($"Original Commission   : {originalCommission} EGP");
             Console.WriteLine($"Commission Deduction  : {deduction} EGP");
-            Console.WriteLine($"Final Commission      : {final_commission} EGP");
-            Console.WriteLine($"Performance Bonus     : {performanceBonus} EGP");
+            Console.WriteLine($"Final Commission      : {final_commission} EGP ");
+            Console.WriteLine($"Performance Bonus     : {performanceBonus} EGP ");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Final Compensation    : {Final_compensation}EGP ");
 
         }
   
