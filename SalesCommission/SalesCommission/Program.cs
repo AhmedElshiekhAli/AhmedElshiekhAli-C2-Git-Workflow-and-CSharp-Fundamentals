@@ -107,6 +107,7 @@ namespace SalesCommission
             }
             decimal final_commission = originalCommission - deduction;
             decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
+            decimal Final_compensation = Basic_monthly_salary + final_commission + performanceBonus;
 
             // task 4
             Console.WriteLine("=============================================================");
@@ -125,6 +126,7 @@ namespace SalesCommission
             Console.WriteLine($"Commission Rate       : {commissionRate}%");
             Console.WriteLine($"Original Commission   : {originalCommission} EGP");
             Console.WriteLine($"Commission Deduction  : {deduction} EGP");
+            Console.WriteLine("--------------------------------------------------------------");
             Console.WriteLine($"Final Commission      : {final_commission} EGP ");
         }
   
