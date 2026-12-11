@@ -38,94 +38,88 @@ namespace SalesCommission
                 return;
             }
             //is vailed
-            bool isvalide = true;
-            string Errormessage = "";
-            if (Basic_monthly_salary < 0)
+            bool isValid = true;
+            string errorMessage = "";
+
+            if (Basic_monthly_salary < 0m)
             {
-                isvalide = false;
-                Errormessage = "Error: Error: Basic salary cannot be negative.\r\n";
+                isValid = false;
+                errorMessage = "Error: Basic salary cannot be negative.";
             }
-            else if (Gross_monthly_sales_revenue < 0)
+            else if (Gross_monthly_sales_revenue < 0m)
             {
-                isvalide = false;
-                Errormessage = "Error: Gross sales cannot be negative.\r\n";
+                isValid = false;
+                errorMessage = "Error: Gross sales cannot be negative.";
             }
-            else if (Returned_products_value < 0)
+            else if (Returned_products_value < 0m)
             {
-                isvalide = false;
-                Errormessage = "Error: Returned products value cannot be negative.\r\n";
+                isValid = false;
+                errorMessage = "Error: Returned products value cannot be negative.";
             }
             else if (Returned_products_value > Gross_monthly_sales_revenue)
             {
-                isvalide = false;
-                Errormessage = "Error: Returned products value cannot exceed gross sales.\r\n";
+                isValid = false;
+                errorMessage = "Error: Returned products value cannot exceed gross sales.";
             }
-            else if (Monthly_sales_target <= 0)
+            else if (Monthly_sales_target <= 0m)
             {
-                isvalide = false;
-                Errormessage = "Error: Monthly target must be greater than zero.\r\n";
+                isValid = false;
+                errorMessage = "Error: Monthly target must be greater than zero.";
             }
-            decimal net_sales = 0;
 
-            if (isvalide)
+            if (!isValid)
             {
-                net_sales = Gross_monthly_sales_revenue - Returned_products_value;
-            }
-            else
-            {
-                Console.WriteLine(Errormessage);
+                Console.WriteLine(errorMessage);
                 return;
             }
-            //task tree
-            decimal Targetachievement = (net_sales / Monthly_sales_target) * 100;
-            decimal commissionRate = 0;
-            if (Targetachievement >= 150)
+
+            // Rule 1 & Rule 2
+            decimal netSales = Gross_monthly_sales_revenue - Returned_products_value;
+            decimal targetAchievement = (netSales / Monthly_sales_target) * 100m;
+
+            // Rule 3
+            decimal commissionRate = 0m;
+            if (targetAchievement >= 150m)
             {
                 commissionRate = 0.08m;
-
             }
-            else if (Targetachievement >= 120)
+            else if (targetAchievement >= 100m)
             {
-                commissionRate = 0.06m;
+                commissionRate = 0.05m;
             }
-            else if (Targetachievement >= 100)
-            {
-                commissionRate = 0.04m;
-            }
-            else if (Targetachievement >= 80)
+            else if (targetAchievement >= 50m)
             {
                 commissionRate = 0.02m;
             }
-            else
-            {
-                commissionRate = 0m;
-            }
-            decimal originalCommission = (decimal)net_sales * commissionRate;
 
-            decimal return_rate = 0;
-            if (Gross_monthly_sales_revenue > 0) {
-                return_rate = (Returned_products_value / Gross_monthly_sales_revenue) * 100; 
-            }
-            decimal deduction = 0m;
-            if (return_rate > 10)
-            {
-                deduction = originalCommission * 0.50m;
-            }
-            decimal final_commission = originalCommission - deduction;
-            decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
-            decimal Final_compensation = Basic_monthly_salary + final_commission + performanceBonus;
-           
-            string performanceStatus="";
+            decimal originalCommission = netSales * commissionRate;
 
-            if (Targetachievement >= 150m)
+            // Rule 4
+            decimal returnRate = Gross_monthly_sales_revenue > 0m
+                ? (Returned_products_value / Gross_monthly_sales_revenue) * 100m
+                : 0m;
+
+            // Rule 5
+            decimal deduction = returnRate > 10m ? originalCommission * 0.50m : 0m;
+            decimal finalCommission = originalCommission - deduction;
+
+            // Rule 6
+            decimal performanceBonus = (targetAchievement >= 150m && returnRate <= 5m) ? 2000m : 0m;
+
+            // Rule 7
+            decimal finalCompensation = Basic_monthly_salary + finalCommission + performanceBonus;
+
+            // Rule 8
+            string performanceStatus;
+            if (targetAchievement >= 150m)
             {
                 performanceStatus = "Outstanding";
             }
-            else if (Targetachievement >= 100m)
+            else if (targetAchievement >= 100m)
             {
                 performanceStatus = "Target Achieved";
             }
-            else if (Targetachievement >= 50m)
+            else if (targetAchievement >= 50m)
             {
                 performanceStatus = "Below Target";
             }
@@ -142,18 +136,18 @@ namespace SalesCommission
             Console.WriteLine("-------------------------------------------------------------");
             Console.WriteLine($"Gross Sales           : {Gross_monthly_sales_revenue:N2} EGP");
             Console.WriteLine($"Returned Value        : {Returned_products_value:N2} EGP");
-            Console.WriteLine($"Net Sales             : {net_sales:N2} EGP");
+            Console.WriteLine($"Net Sales             : {netSales:N2} EGP");
             Console.WriteLine($"Monthly Target        : {Monthly_sales_target:N2} EGP");
-            Console.WriteLine($"Target Achievement    : {Targetachievement:F2}%");
-            Console.WriteLine($"Return Rate           : {return_rate}");
+            Console.WriteLine($"Target Achievement    : {targetAchievement:F2}%");
+            Console.WriteLine($"Return Rate           : {returnRate}");
             Console.WriteLine("-------------------------------------------------------------");
             Console.WriteLine($"Commission Rate       : {commissionRate}%");
             Console.WriteLine($"Original Commission   : {originalCommission} EGP");
             Console.WriteLine($"Commission Deduction  : {deduction} EGP");
-            Console.WriteLine($"Final Commission      : {final_commission} EGP ");
+            Console.WriteLine($"Final Commission      : {finalCompensation} EGP ");
             Console.WriteLine($"Performance Bonus     : {performanceBonus} EGP ");
             Console.WriteLine("-------------------------------------------------------------");
-            Console.WriteLine($"Final Compensation    : {Final_compensation}EGP ");
+            Console.WriteLine($"Final Compensation    : {finalCompensation}EGP ");
             Console.WriteLine($"Performance Status    :  {performanceStatus}");
             Console.WriteLine("=============================================================");
         }
