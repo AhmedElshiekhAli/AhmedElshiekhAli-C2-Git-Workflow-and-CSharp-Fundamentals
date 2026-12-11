@@ -1,3 +1,5 @@
+using System.Net.NetworkInformation;
+
 namespace SalesCommission
 {
     internal class Program
@@ -111,7 +113,25 @@ namespace SalesCommission
             decimal final_commission = originalCommission - deduction;
             decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
             decimal Final_compensation = Basic_monthly_salary + final_commission + performanceBonus;
+           
+            string performanceStatus="";
 
+            if (Targetachievement >= 150m)
+            {
+                performanceStatus = "Outstanding";
+            }
+            else if (Targetachievement >= 100m)
+            {
+                performanceStatus = "Target Achieved";
+            }
+            else if (Targetachievement >= 50m)
+            {
+                performanceStatus = "Below Target";
+            }
+            else
+            {
+                performanceStatus = "Needs Improvement";
+            }
             // task 4
             Console.WriteLine("=============================================================");
             Console.WriteLine("               MONTHLY SALES COMPENSATION REPORT             ");
@@ -133,7 +153,8 @@ namespace SalesCommission
             Console.WriteLine($"Performance Bonus     : {performanceBonus} EGP ");
             Console.WriteLine("-------------------------------------------------------------");
             Console.WriteLine($"Final Compensation    : {Final_compensation}EGP ");
-
+            Console.WriteLine($"Performance Status    :  {performanceStatus}");
+            Console.WriteLine("=============================================================");
         }
   
     }
