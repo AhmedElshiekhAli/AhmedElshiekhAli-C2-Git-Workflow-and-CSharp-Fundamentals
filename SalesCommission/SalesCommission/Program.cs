@@ -99,13 +99,19 @@ namespace SalesCommission
                 commissionRate = 0m;
             }
             decimal originalCommission = (decimal)net_sales * commissionRate;
-            decimal return_rate = (Returned_products_value / Gross_monthly_sales_revenue) * 100;
+
+            decimal return_rate = 0;
+            if (Gross_monthly_sales_revenue > 0) {
+                return_rate = (Returned_products_value / Gross_monthly_sales_revenue) * 100; 
+            }
             decimal deduction = 0m;
             if (return_rate > 10)
             {
                 deduction = originalCommission * 0.50m;
             }
             decimal final_commission = originalCommission - deduction;
+            decimal performanceBonus = (Targetachievement >= 150m && return_rate <= 5m) ? 2000m : 0m;
+
             // task 4
             Console.WriteLine("=============================================================");
             Console.WriteLine("               MONTHLY SALES COMPENSATION REPORT             ");
@@ -124,7 +130,8 @@ namespace SalesCommission
             Console.WriteLine($"Original Commission   : {originalCommission} EGP");
             Console.WriteLine($"Commission Deduction  : {deduction} EGP");
             Console.WriteLine($"Final Commission      : {final_commission} EGP");
+            Console.WriteLine($"Performance Bonus     : {performanceBonus} EGP");
         }
-       
+  
     }
 }
