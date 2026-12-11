@@ -107,18 +107,23 @@ namespace SalesCommission
             }
             decimal final_commission = originalCommission - deduction;
             // task 4
-            Console.WriteLine("========================================");
-            Console.WriteLine("              SALES REPORT              ");
-            Console.WriteLine("========================================");
-            Console.WriteLine($"Employee Name    : {Emp_name}");
-            Console.WriteLine($"Basic Salary     : {Basic_monthly_salary:N2} EGP");
-            Console.WriteLine("----------------------------------------");
-            Console.WriteLine($"Gross Sales      : {Gross_monthly_sales_revenue:N2} EGP");
-            Console.WriteLine($"Returned Value   : {Returned_products_value:N2} EGP");
-            Console.WriteLine($"Net Sales        : {net_sales:N2} EGP");
-            Console.WriteLine($"Monthly Target   : {Monthly_sales_target:N2} EGP");
-            Console.WriteLine($"Achievement      : {Targetachievement:F2}%");
-            Console.WriteLine("----------------------------------------");
+            Console.WriteLine("=============================================================");
+            Console.WriteLine("               MONTHLY SALES COMPENSATION REPORT             ");
+            Console.WriteLine("=============================================================");
+            Console.WriteLine($"Employee Name         : {Emp_name}");
+            Console.WriteLine($"Basic Salary          : {Basic_monthly_salary:N2} EGP");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Gross Sales           : {Gross_monthly_sales_revenue:N2} EGP");
+            Console.WriteLine($"Returned Value        : {Returned_products_value:N2} EGP");
+            Console.WriteLine($"Net Sales             : {net_sales:N2} EGP");
+            Console.WriteLine($"Monthly Target        : {Monthly_sales_target:N2} EGP");
+            Console.WriteLine($"Target Achievement    : {Targetachievement:F2}%");
+            Console.WriteLine($"Return Rate           : {return_rate}");
+            Console.WriteLine("-------------------------------------------------------------");
+            Console.WriteLine($"Commission Rate       : {commissionRate}%");
+            Console.WriteLine($"Original Commission   : {originalCommission} EGP");
+            Console.WriteLine($"Commission Deduction  : {deduction} EGP");
+            Console.WriteLine($"Final Commission      : {final_commission} EGP");
         }
        
     }
