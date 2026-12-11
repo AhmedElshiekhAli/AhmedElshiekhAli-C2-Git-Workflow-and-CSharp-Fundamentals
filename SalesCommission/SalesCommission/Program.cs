@@ -95,6 +95,10 @@ namespace SalesCommission
             {
                 commissionRate = 0.02m;
             }
+            else if (Targetachievement >= 75)
+            {
+                commissionRate = 0.03m;
+            }
             else
             {
                 commissionRate = 0m;
